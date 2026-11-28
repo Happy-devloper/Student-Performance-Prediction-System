@@ -75,8 +75,6 @@ docker run -p 8501:8501 student-predictor
 streamlit run app/app.py
 ```
 
-The application will be available at: http://localhost:8501
-
 ## Project Structure
 ```
 student-performance-predictor/
