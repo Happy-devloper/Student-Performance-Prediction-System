@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  student-predictor:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./notebooks:/app/notebooks
+    environment:
+      - PYTHONPATH=/app/src
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys; sys.exit(0)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Optional: PostgreSQL database for production
+  # db:
+  #   image: postgres:14
+  #   environment:
+  #     POSTGRES_DB: student_db
+  #     POSTGRES_USER: student_user
+  #     POSTGRES_PASSWORD: student_pass
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+
+  # Optional: Jupyter notebook for development
+  # notebook:
+  #   build: .
+  #   command: jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root --NotebookApp.token=''
+  #   ports:
+  #     - "8888:8888"
+  #   volumes:
+  #     - ./notebooks:/app/notebooks
+  #     - ./src:/app/src
+
+# volumes:
+#   postgres_data:

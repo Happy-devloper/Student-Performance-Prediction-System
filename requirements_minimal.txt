@@ -1,0 +1,17 @@
+# Minimal requirements for Education AI Project
+
+# Data processing
+pandas==2.0.3
+numpy==1.24.4
+
+# Machine Learning
+scikit-learn==1.3.2
+
+# Visualization
+matplotlib==3.7.2
+
+# Web interface
+streamlit==1.28.1
+
+# Utilities
+python-dotenv==1.0.0
